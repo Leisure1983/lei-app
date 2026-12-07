@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b32">
+  <title>UNION APP</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f6f4;
+      color: #17352d;
+    }
+    header {
+      background: #123b32;
+      color: white;
+      padding: 25px 18px;
+      text-align: center;
+    }
+    header h1 { margin: 0; }
+    main { padding: 18px; max-width: 600px; margin: auto; }
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #0001;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 13px;
+      margin: 8px 0;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    input, select { border: 1px solid #bbb; }
+    button {
+      background: #176b50;
+      color: white;
+      border: 0;
+      font-weight: bold;
+    }
+    .info { color: #64756d; font-size: 14px; }
+    #message { font-weight: bold; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>UNION APP</h1>
+  <p>Your Ride. Your Journey.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Book a Ride</h2>
+    <form id="bookingForm">
+      <label>Passenger Name</label>
+      <input id="passenger" required placeholder="Enter your name">
+
+      <label>Pickup Location</label>
+      <input id="pickup" required placeholder="Enter pickup location">
+
+      <label>Destination</label>
+      <input id="destination" required placeholder="Enter destination">
+
+      <label>Vehicle Type</label>
+      <select id="vehicle">
+        <option>Car</option>
+        <option>Motorcycle</option>
+        <option>Van</option>
+      </select>
+
+      <button type="submit">Request a Ride</button>
+    </form>
+    <p id="message"></p>
+    <p class="info">Booking fee: ₱50</p>
+  </section>
+
+  <section class="card">
+    <h2>Driver Registration</h2>
+    <form id="driverForm">
+      <input id="driverName" required placeholder="Driver full name">
+      <input id="phone" required placeholder="Mobile number">
+      <input id="plate" required placeholder="Vehicle plate number">
+      <button type="submit">Register as Driver</button>
+    </form>
+    <p id="driverMessage"></p>
+  </section>
+
+  <section class="card">
+    <h2>Union App Pilot</h2>
+    <p>Launch area: Pampanga</p>
+    <p>Fixed booking fee: ₱50</p>
+    <p>Driver commission: 10%</p>
+    <p class="info">Initial demonstration version. Online booking, driver verification, payments and live dispatch require a secure backend before production launch.</p>
+  </section>
+</main>
+
+<script>
+  document.getElementById("bookingForm")
+    .addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("message").textContent =
+        "Ride request demo submitted! Backend connection is still required.";
+      this.reset();
+    });
+
+  document.getElementById("driverForm")
+    .addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("driverMessage").textContent =
+        "Driver registration demo submitted!";
+      this.reset();
+    });
+</script>
+</body>
+</html>
